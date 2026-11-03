@@ -23,7 +23,7 @@
 <h1>Explore my work.</h1>
 </section>
 <section class="grid">
-  <!-- 1. Divine Intervention -->
+  
   <figure class="art-card">
     <div class="slide">
       <div class="art-media">
@@ -42,7 +42,7 @@
     <figcaption><span class="cap-title">Divine Intervention</span><span class="cap-year">2025</span></figcaption>
   </figure>
 
-  <!-- 2. Val's Eyes -->
+  
   <figure class="art-card">
     <div class="slide" data-images="images/eyes.png,images/eye1.png,images/eye2.png">
       <div class="art-media">
@@ -62,7 +62,7 @@
     <figcaption><span class="cap-title">Val's Eyes</span><span class="cap-year">2023</span></figcaption>
   </figure>
 
-  <!-- 3. In Stillness -->
+  
   <figure class="art-card">
     <div class="slide" data-images="images/sea.jpeg,images/sea1.png">
       <div class="art-media">
@@ -82,7 +82,7 @@
     <figcaption><span class="cap-title">In Stillness</span><span class="cap-year">2024</span></figcaption>
   </figure>
 
-  <!-- 4. Untitled 2023 (Child) -->
+ 
   <figure class="art-card">
     <div class="slide">
       <div class="art-media">
@@ -101,7 +101,7 @@
     <figcaption><span class="cap-title">Untitled</span><span class="cap-year">2023</span></figcaption>
   </figure>
 
-  <!-- 5. Bob -->
+  
   <figure class="art-card">
     <div class="slide" data-images="images/bob.png,images/bob1.png">
       <div class="art-media">
@@ -121,7 +121,7 @@
     <figcaption><span class="cap-title">Bob</span><span class="cap-year">2024</span></figcaption>
   </figure>
 
-  <!-- 6. Bond (Commission) -->
+  
   <figure class="art-card">
     <div class="slide">
       <div class="art-media">
@@ -140,7 +140,7 @@
     <figcaption><span class="cap-title">Bond — Commission</span><span class="cap-year">2025</span></figcaption>
   </figure>
 
-  <!-- 7. Untitled 2023 (Stars) -->
+  
   <figure class="art-card">
     <div class="slide" data-images="images/stars.png,images/stars1.png">
       <div class="art-media">
@@ -160,7 +160,7 @@
     <figcaption><span class="cap-title">Untitled</span><span class="cap-year">2023</span></figcaption>
   </figure>
 
-  <!-- 8. Untitled 2026 (Biruta) -->
+  
   <figure class="art-card">
     <div class="slide">
       <div class="art-media">
@@ -179,14 +179,14 @@
     <figcaption><span class="cap-title">Untitled — Commission</span><span class="cap-year">2026</span></figcaption>
   </figure>
 
-  <!-- Lari -->
+  
   <figure class="art-card">
     <div class="slide" data-images="images/lari.png,images/lari1.png">
       <div class="art-media">
         <img src="images/lari.png" alt="Lari drawing" loading="lazy">
         <div class="art-overlay">
           <div class="art-details">
-            <h3 class="art-name">Commission</h3>
+            <h3 class="art-name">Untitled - Commission</h3>
             <div class="art-rule"></div>
             <div class="art-info-row"><span class="art-label">Materials</span><span class="art-value">Graphite</span></div>
             <div class="art-info-row"><span class="art-label">Year</span><span class="art-value">2026</span></div>
@@ -203,7 +203,7 @@
 </main>
 <footer>© 2026 Marcela Poli</footer>
 <script>
-// Multi-image slides carousel
+
 document.querySelectorAll('.slide[data-images]').forEach(function (slide) {
   var files = slide.dataset.images.split(',');
   var img = slide.querySelector('img');
@@ -218,12 +218,12 @@ document.querySelectorAll('.slide[data-images]').forEach(function (slide) {
   }
 });
 
-// Click on artwork to dismiss or toggle blur & details
+
 document.querySelectorAll('.slide').forEach(function (slide) {
   slide.addEventListener('click', function (e) {
-    if (e.target.closest('.next')) return; // Don't trigger on arrow button click
+    if (e.target.closest('.next')) return; 
 
-    // On mobile / touch devices: toggle .show-info
+    
     if (window.matchMedia('(hover: none)').matches || e.pointerType === 'touch') {
       var wasOpen = slide.classList.contains('show-info');
       document.querySelectorAll('.slide.show-info').forEach(function (s) {
@@ -233,18 +233,18 @@ document.querySelectorAll('.slide').forEach(function (slide) {
         slide.classList.add('show-info');
       }
     } else {
-      // On desktop: click toggles .hide-info to dismiss or re-show blur while hovering
+      
       slide.classList.toggle('hide-info');
     }
   });
 
-  // When mouse leaves the card, reset dismiss state so next hover works normally
+  
   slide.addEventListener('mouseleave', function () {
     slide.classList.remove('hide-info');
   });
 });
 
-// Tap outside to dismiss on mobile
+
 document.addEventListener('click', function (e) {
   if (!e.target.closest('.slide')) {
     document.querySelectorAll('.slide.show-info').forEach(function (s) {
