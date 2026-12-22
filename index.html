@@ -167,7 +167,7 @@
         <img src="images/biruta.png" alt="Drawing" loading="lazy">
         <div class="art-overlay">
           <div class="art-details">
-            <h3 class="art-name">Untitled</h3>
+            <h3 class="art-name">Untitled — Commission</h3>
             <div class="art-rule"></div>
             <div class="art-info-row"><span class="art-label">Materials</span><span class="art-value">Graphite &amp; Charcoal</span></div>
             <div class="art-info-row"><span class="art-label">Year</span><span class="art-value">2026</span></div>
@@ -186,7 +186,7 @@
         <img src="images/lari.png" alt="Lari drawing" loading="lazy">
         <div class="art-overlay">
           <div class="art-details">
-            <h3 class="art-name">Untitled - Commission</h3>
+            <h3 class="art-name">Untitled — Commission</h3>
             <div class="art-rule"></div>
             <div class="art-info-row"><span class="art-label">Materials</span><span class="art-value">Graphite</span></div>
             <div class="art-info-row"><span class="art-label">Year</span><span class="art-value">2026</span></div>
@@ -196,12 +196,15 @@
       </div>
       <button class="next" type="button" aria-label="View next image">&gt;</button>
     </div>
-    <figcaption><span class="cap-title">Commission</span><span class="cap-year">2026</span></figcaption>
+    <figcaption><span class="cap-title">Untitled — Commission</span><span class="cap-year">2026</span></figcaption>
   </figure>
 
 </section>
 </main>
 <footer>© 2026 Marcela Poli</footer>
+<dialog class="lightbox">
+  <img src="" alt="">
+</dialog>
 <script>
 
 document.querySelectorAll('.slide[data-images]').forEach(function (slide) {
@@ -252,5 +255,27 @@ document.addEventListener('click', function (e) {
     });
   }
 });
+
+var lightbox = document.querySelector('.lightbox');
+var lightboxImg = lightbox.querySelector('img');
+
+document.querySelectorAll('.slide').forEach(function (slide) {
+  slide.addEventListener('click', function (e) {
+    if (e.target.closest('.next')) return; 
+
+    var isTouch = window.matchMedia('(hover: none)').matches || e.pointerType === 'touch';
+    if (isTouch && slide.classList.contains('show-info')) return;
+
+    var img = slide.querySelector('img');
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.showModal();
+  });
+});
+
+lightbox.addEventListener('click', function () {
+  lightbox.close();
+});
+
 </script>
 </body></html>

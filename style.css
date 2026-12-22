@@ -726,5 +726,31 @@ footer{border-top:1px solid var(--ink);padding:28px 4vw;text-align:center;color:
     grid-template-columns: 1fr;
   }
 }
+.slide { cursor: zoom-in; }
 
+.lightbox {
+  margin: auto;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
   
